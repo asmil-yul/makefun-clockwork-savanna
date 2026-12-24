@@ -10,6 +10,7 @@
 //
 // Local check:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // QC pass (separate session from the builder): giraffe redraw, beast/town screenshot staging.
+// Submit pass (kim approved 24 Dec): verified dossier caps, screenshots, and offline game tree before bundling.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
