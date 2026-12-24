@@ -9,6 +9,7 @@
 // random source, and the copy is a plain recursive file copy.
 //
 // Local check:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// QC pass (separate session from the builder): giraffe redraw, beast/town screenshot staging.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

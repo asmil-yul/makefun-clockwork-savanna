@@ -224,11 +224,6 @@ function drawTown(c, g) {
     c.fillStyle = '#5d3a14'; rr(c, b.x - 11, b.y + b.r * 0.42, 22, 30, 9); c.fill();
     c.fillStyle = '#ffe9a8'; c.beginPath(); c.arc(b.x + b.r * 0.52, b.y + b.r * 0.3, 7, 0, 6.29); c.fill();
     c.strokeStyle = '#8a5a2b'; c.lineWidth = 2.5; c.stroke();
-    if (b.label) {
-      c.font = `600 15px ${SANS}`; c.textAlign = 'center';
-      c.fillStyle = 'rgba(60,38,10,.85)';
-      c.fillText(b.label, b.x, b.y + b.r + 22);
-    }
   }
   // well with crank + bucket
   shadow(c, WELL.x + 6, WELL.y + 22, 44, 12);
@@ -262,6 +257,13 @@ function drawTown(c, g) {
     c.fillStyle = '#a06a33'; rr(c, s.x - w / 2, s.y - 52, w, 27, 5); c.fill();
     c.strokeStyle = '#6e451f'; c.lineWidth = 2; c.stroke();
     c.fillStyle = '#fff3d6'; c.fillText(s.text, s.x, s.y - 33);
+  }
+  for (const b of BUILDINGS) if (b.label) { // pill labels on top, readable over stalls/lamps
+    c.font = `600 15px ${SANS}`; c.textAlign = 'center';
+    const w = c.measureText(b.label).width + 20;
+    c.fillStyle = 'rgba(43,28,10,.78)'; rr(c, b.x - w / 2, b.y + b.r + 7, w, 24, 11); c.fill();
+    c.strokeStyle = 'rgba(236,194,106,.85)'; c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = '#ffeec4'; c.fillText(b.label, b.x, b.y + b.r + 24);
   }
 }
 
@@ -297,61 +299,126 @@ function drawGiraffe(c, b, g) {
   const awake = state.awake.giraffe, bob = awake ? Math.sin(g.t * 1.1) * 4 : 0;
   shadow(c, b.x + 30, b.y + 96, 150, 30);
   c.lineCap = 'round';
-  for (const [lx, ph] of [[-72, 0], [-38, 2], [52, 1], [84, 3]]) { // piston legs
+  for (const [lx, ph] of [[-78, 0], [-40, 2], [56, 1], [88, 3]]) { // piston legs
     c.strokeStyle = IRON; c.lineWidth = 23;
-    c.beginPath(); c.moveTo(b.x + lx, b.y + 18); c.lineTo(b.x + lx + (awake ? Math.sin(g.t * 1.6 + ph) * 5 : 0), b.y + 92); c.stroke();
+    c.beginPath(); c.moveTo(b.x + lx, b.y + 14); c.lineTo(b.x + lx + (awake ? Math.sin(g.t * 1.6 + ph) * 5 : 0), b.y + 92); c.stroke();
     c.strokeStyle = BRASS; c.lineWidth = 13;
-    c.beginPath(); c.moveTo(b.x + lx, b.y + 44); c.lineTo(b.x + lx, b.y + 90); c.stroke();
+    c.beginPath(); c.moveTo(b.x + lx, b.y + 42); c.lineTo(b.x + lx, b.y + 90); c.stroke();
     c.fillStyle = BRASS_D; c.beginPath(); c.ellipse(b.x + lx, b.y + 96, 15, 7, 0, 0, 6.29); c.fill();
   }
   // tail with gear tuft
   c.strokeStyle = BRASS_D; c.lineWidth = 6;
-  c.beginPath(); c.moveTo(b.x - 104, b.y - 22);
-  c.quadraticCurveTo(b.x - 138, b.y + 22, b.x - 126 + Math.sin(g.t * 2) * 8, b.y + 58); c.stroke();
-  drawGear(c, b.x - 126 + Math.sin(g.t * 2) * 8, b.y + 66, 13, g.t * (awake ? 2.4 : 0.2));
-  plate(c, b.x, b.y - 18 + bob, 112, 62);                       // hull
-  c.fillStyle = 'rgba(255,240,190,.35)';
-  c.beginPath(); c.ellipse(b.x - 26, b.y - 52 + bob, 66, 24, -0.12, 0, 6.29); c.fill();
-  plate(c, b.x - 44, b.y - 34 + bob, 40, 30, BRASS_L);          // riveted spots
-  plate(c, b.x + 30, b.y - 6 + bob, 34, 26, '#b9832f');
-  plate(c, b.x - 6, b.y - 52 + bob, 28, 20, '#b9832f');
-  drawGear(c, b.x + 66, b.y - 30 + bob, 26, g.t * (awake ? 1.8 : 0.05));
-  drawGear(c, b.x - 78, b.y - 2 + bob, 18, -g.t * (awake ? 2.6 : 0.05), '#d4a017');
-  // the tower neck: segmented brass rings rising to a lighthouse head
-  const nx = b.x + 92, ny = b.y - 52 + bob;
-  const hx = nx + 66 + (awake ? Math.sin(g.t * 0.5) * 10 : 26), hy = ny - 252;
-  for (let i = 0; i <= 9; i++) {
-    const t = i / 9;
-    const x = nx + (hx - nx) * t + Math.sin(t * 2.6) * 12, y = ny + (hy - ny) * t;
-    plate(c, x, y, 23 - t * 8, 17 - t * 5, i % 2 ? BRASS_L : BRASS);
+  c.beginPath(); c.moveTo(b.x - 104, b.y - 26);
+  c.quadraticCurveTo(b.x - 140, b.y + 20, b.x - 128 + Math.sin(g.t * 2) * 8, b.y + 56); c.stroke();
+  drawGear(c, b.x - 128 + Math.sin(g.t * 2) * 8, b.y + 64, 13, g.t * (awake ? 2.4 : 0.2));
+  // hull shaped like a giraffe: low rump, back sloping up to a high shoulder
+  const hull = () => {
+    c.beginPath();
+    c.moveTo(b.x - 100, b.y - 44 + bob);
+    c.quadraticCurveTo(b.x - 40, b.y - 66 + bob, b.x + 34, b.y - 84 + bob);   // sloping back
+    c.quadraticCurveTo(b.x + 92, b.y - 92 + bob, b.x + 106, b.y - 38 + bob);  // shoulder + chest
+    c.quadraticCurveTo(b.x + 110, b.y + 12 + bob, b.x + 72, b.y + 34 + bob);
+    c.quadraticCurveTo(b.x - 10, b.y + 50 + bob, b.x - 72, b.y + 36 + bob);   // belly
+    c.quadraticCurveTo(b.x - 112, b.y + 8 + bob, b.x - 100, b.y - 44 + bob);  // rump
+    c.closePath();
+  };
+  const hg = c.createLinearGradient(b.x, b.y - 96 + bob, b.x, b.y + 52 + bob);
+  hg.addColorStop(0, '#eec877'); hg.addColorStop(0.55, BRASS); hg.addColorStop(1, '#9a6f24');
+  hull(); c.fillStyle = hg; c.fill();
+  c.save(); hull(); c.clip();                                   // riveted spots stay on the hull
+  for (const [sx, sy, rx, ry, col] of [[-58, -34, 34, 24, BRASS_L], [8, -52, 28, 19, '#b9832f'],
+      [-14, 2, 36, 24, '#b9832f'], [58, -18, 26, 20, BRASS_L], [-82, 8, 24, 18, '#b9832f'], [30, 22, 24, 15, BRASS_L]]) {
+    plate(c, b.x + sx, b.y + sy + bob, rx, ry, col);
   }
-  // head
-  c.save(); c.translate(hx + 16, hy - 8); c.rotate(awake ? Math.sin(g.t * 0.5) * 0.06 : 0.22);
-  plate(c, 0, 0, 44, 27, BRASS_L);
-  plate(c, 36, 8, 24, 16, BRASS);                                // muzzle
+  c.fillStyle = 'rgba(255,240,190,.32)';
+  c.beginPath(); c.ellipse(b.x - 8, b.y - 62 + bob, 72, 20, -0.14, 0, 6.29); c.fill();
+  c.restore();
+  hull(); c.strokeStyle = BRASS_D; c.lineWidth = 3; c.stroke();
+  drawGear(c, b.x + 66, b.y - 34 + bob, 24, g.t * (awake ? 1.8 : 0.05));
+  drawGear(c, b.x - 78, b.y - 2 + bob, 17, -g.t * (awake ? 2.6 : 0.05), '#d4a017');
+  // the tower neck: one solid tapered column rising out of the shoulder,
+  // ringed and spotted, so it reads as part of the animal at a glance
+  const nx = b.x + 66, ny = b.y - 58 + bob;
+  const hx = nx + 88 + (awake ? Math.sin(g.t * 0.5) * 10 : 8), hy = ny - 228;
+  const neckPt = t => { // quadratic centreline, shoulder -> head
+    const cx = nx + 30, cy = ny - 118, ex = hx - 14, ey = hy + 30, u = 1 - t;
+    return [u * u * nx + 2 * u * t * cx + t * t * ex, u * u * ny + 2 * u * t * cy + t * t * ey];
+  };
+  const neckPath = () => {
+    const left = [], right = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12, [x, y] = neckPt(t), [x2, y2] = neckPt(Math.min(1, t + 0.02));
+      const dx = x2 - x, dy = y2 - y, len = Math.hypot(dx, dy) || 1, w = 30 - t * 12;
+      left.push([x - dy / len * w, y + dx / len * w]);
+      right.push([x + dy / len * w, y - dx / len * w]);
+    }
+    c.beginPath();
+    left.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    right.reverse().forEach(([x, y]) => c.lineTo(x, y));
+    c.closePath();
+    return left;
+  };
+  const backEdge = neckPath();
+  const ng = c.createLinearGradient(nx - 30, ny, hx + 20, hy);
+  ng.addColorStop(0, BRASS); ng.addColorStop(0.6, '#e2b45e'); ng.addColorStop(1, BRASS_L);
+  c.fillStyle = ng; c.fill();
+  c.save(); neckPath(); c.clip();
+  for (let i = 1; i <= 6; i++) {                                // brass rings across the neck
+    const t = i / 7, [x, y] = neckPt(t);
+    c.strokeStyle = 'rgba(120,82,20,.65)'; c.lineWidth = 7;
+    c.beginPath(); c.moveTo(x - 34, y + 12); c.lineTo(x + 34, y - 12); c.stroke();
+  }
+  for (const [t, off, r] of [[0.18, -8, 13], [0.38, 9, 11], [0.55, -7, 12], [0.72, 7, 10], [0.88, -5, 9]]) {
+    const [x, y] = neckPt(t); plate(c, x + off, y, r, r * 0.78, '#b9832f');
+  }
+  c.restore();
+  neckPath(); c.strokeStyle = BRASS_D; c.lineWidth = 3; c.stroke();
+  // dark mane scallops down the back of the neck
+  c.fillStyle = '#7c4a16';
+  for (let i = 1; i < backEdge.length - 1; i++) {
+    const [x, y] = backEdge[i];
+    c.beginPath(); c.ellipse(x - 3, y, 8, 13, 0.35, 0, 6.29); c.fill();
+  }
+  // head: big enough to read from the cover shot — skull, muzzle, ears, ossicones
+  c.save(); c.translate(hx + 10, hy + 2); c.rotate(awake ? Math.sin(g.t * 0.5) * 0.06 : 0.16);
+  plate(c, -30, -22, 17, 9, BRASS);                             // far ear
+  c.fillStyle = '#e8a0a0'; c.beginPath(); c.ellipse(-32, -22, 9, 4.5, -0.5, 0, 6.29); c.fill();
+  plate(c, 0, 0, 57, 35, BRASS_L);                              // skull
+  plate(c, -18, 12, 24, 16, '#b9832f');                         // cheek spot
+  plate(c, 50, 12, 33, 21, BRASS);                              // muzzle
+  c.fillStyle = '#fff3d6'; c.beginPath(); c.ellipse(56, 24, 22, 10, 0.1, 0, 6.29); c.fill();
   c.fillStyle = BRASS_D;
-  c.beginPath(); c.arc(50, 4, 4, 0, 6.29); c.arc(50, 14, 4, 0, 6.29); c.fill();
-  for (const dx of [-16, 4]) {                                   // ossicone lamps
-    c.strokeStyle = BRASS_D; c.lineWidth = 6;
-    c.beginPath(); c.moveTo(dx, -20); c.lineTo(dx - 3, -44); c.stroke();
-    c.fillStyle = awake ? '#ffd76a' : '#8a7a55';
-    c.beginPath(); c.arc(dx - 3, -50, 9, 0, 6.29); c.fill(); c.strokeStyle = BRASS_D; c.lineWidth = 2; c.stroke();
+  c.beginPath(); c.arc(68, 4, 5, 0, 6.29); c.arc(70, 16, 5, 0, 6.29); c.fill(); // nostrils
+  c.strokeStyle = '#8a4a2b'; c.lineWidth = 3.5; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(76, 24); c.quadraticCurveTo(62, 32, 48, 28); c.stroke(); // mouth
+  for (const dx of [-20, 10]) {                                 // ossicone lamps
+    c.strokeStyle = BRASS_D; c.lineWidth = 8;
+    c.beginPath(); c.moveTo(dx, -26); c.lineTo(dx - 4, -58); c.stroke();
+    c.fillStyle = awake ? '#ffd76a' : '#a08a5c';
+    c.beginPath(); c.arc(dx - 4, -66, 12, 0, 6.29); c.fill();
+    c.strokeStyle = BRASS_D; c.lineWidth = 2.5; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.8)';
+    c.beginPath(); c.arc(dx - 8, -70, 3.5, 0, 6.29); c.fill();
   }
-  c.fillStyle = BRASS; c.beginPath(); c.ellipse(-34, -12, 15, 8, -0.6, 0, 6.29); c.fill(); c.stroke();
-  eye(c, 12, -6, awake, 8);
+  c.fillStyle = '#7c4a16';                                      // forelock tuft
+  c.beginPath(); c.ellipse(-5, -34, 15, 8, -0.15, 0, 6.29); c.fill();
+  plate(c, -44, -8, 19, 10, BRASS);                             // near ear
+  c.fillStyle = '#e8a0a0'; c.beginPath(); c.ellipse(-46, -8, 10, 5, -0.55, 0, 6.29); c.fill();
+  eye(c, 18, -9, awake, 11);
   if (awake) { // lighthouse beam sweeping the heights
     const a = Math.sin(g.t * 0.45) * 0.7 + 0.35;
-    const bg = c.createLinearGradient(12, -6, 12 + Math.cos(a) * 420, -6 + Math.sin(a) * 420);
+    const bg = c.createLinearGradient(18, -9, 18 + Math.cos(a) * 420, -9 + Math.sin(a) * 420);
     bg.addColorStop(0, 'rgba(255,230,140,.34)'); bg.addColorStop(1, 'rgba(255,230,140,0)');
     c.fillStyle = bg;
-    c.beginPath(); c.moveTo(12, -6);
-    c.lineTo(12 + Math.cos(a - 0.13) * 430, -6 + Math.sin(a - 0.13) * 430);
-    c.lineTo(12 + Math.cos(a + 0.13) * 430, -6 + Math.sin(a + 0.13) * 430);
+    c.beginPath(); c.moveTo(18, -9);
+    c.lineTo(18 + Math.cos(a - 0.13) * 430, -9 + Math.sin(a - 0.13) * 430);
+    c.lineTo(18 + Math.cos(a + 0.13) * 430, -9 + Math.sin(a + 0.13) * 430);
     c.closePath(); c.fill();
   }
   c.restore();
-  if (!awake) zzz(c, hx + 70, hy - 40, g.t);
+  if (!awake) zzz(c, hx + 92, hy - 44, g.t);
 }
+
 
 function drawElephant(c, b, g) {
   const awake = state.awake.elephant, bob = awake ? Math.sin(g.t * 1.4) * 3 : 0;
@@ -607,12 +674,6 @@ export function drawWorld(c, g) {
     if (b.id === 'giraffe') drawGiraffe(c, b, g);
     else if (b.id === 'elephant') drawElephant(c, b, g);
     else drawLion(c, b, g);
-    c.font = `bold 17px ${SERIF}`; c.textAlign = 'center';
-    const label = `${b.name}${state.awake[b.id] ? ' · awake' : ' · asleep'}`;
-    const w = c.measureText(label).width + 26;
-    c.fillStyle = 'rgba(43,28,10,.78)'; rr(c, b.x - w / 2, b.y + 118, w, 29, 13); c.fill();
-    c.strokeStyle = 'rgba(236,194,106,.85)'; c.lineWidth = 1.8; c.stroke();
-    c.fillStyle = '#ffeec4'; c.fillText(label, b.x, b.y + 138);
   } });
   for (const w of wildlife) actors.push({ y: w.y, f: () => drawWildlife(c, w) });
   for (const n of npcs) actors.push({ y: n.y, f: () => {
@@ -641,6 +702,14 @@ export function drawWorld(c, g) {
     }
   } });
   actors.sort((a, b) => a.y - b.y).forEach(a => a.f());
+  for (const b of BEASTS) { // name labels above trees/actors, never covered
+    c.font = `bold 17px ${SERIF}`; c.textAlign = 'center';
+    const label = `${b.name}${state.awake[b.id] ? ' · awake' : ' · asleep'}`;
+    const w = c.measureText(label).width + 26;
+    c.fillStyle = 'rgba(43,28,10,.78)'; rr(c, b.x - w / 2, b.y + 118, w, 29, 13); c.fill();
+    c.strokeStyle = 'rgba(236,194,106,.85)'; c.lineWidth = 1.8; c.stroke();
+    c.fillStyle = '#ffeec4'; c.fillText(label, b.x, b.y + 138);
+  }
   // objective beacon
   const obj = objective();
   if (obj.x !== null && g.mode === 'play') {

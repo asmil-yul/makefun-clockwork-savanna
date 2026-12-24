@@ -148,20 +148,20 @@ function stageShot(name) {
   } else if (name === 'town') {     // Brasswater alive: NPCs, stalls, dialog
     player.x = 648; player.y = 1432; player.face = 1; player.vx = 0.4; player.vy = -1;
     mount.x = 806; mount.y = 1646;
-    const spots = [[716, 1438], [596, 1568], [812, 1560], [560, 1478], [846, 1466], [770, 1688], [612, 1668], [902, 1548]];
+    const spots = [[716, 1438], [596, 1568], [812, 1560], [495, 1460], [905, 1420], [770, 1688], [612, 1668], [902, 1548]]; // Baraka/Zawadi clear of the hut/shop labels
     npcs.forEach((n, i) => { n.x = spots[i][0]; n.y = spots[i][1]; n.moving = false; });
     state.gearsHeld = 1; state.gearsTotalFound = 1; state.gearsTaken.add(11);
     g.tod = 0.40; g.zoom = 0.95; g.cam.x = 700; g.cam.y = 1500;
     markDiscovered(700, 1520);
     say('Mayor Nia', 'Twelve Sun-Gears hide at landmarks — four wake each giant. Tembo by the lake, Zuri on the heights, Simba on the windy plains. Take Kito (F) when the road is long!');
   } else if (name === 'beast') {    // Simba awake, windmill mane turning
-    player.x = 2980; player.y = 1620; player.face = 1; player.vx = 1; player.vy = -0.3;
+    player.x = 2955; player.y = 1615; player.face = 1; player.vx = 1; player.vy = -0.3;
     player.mounted = true;
     state.awake.lion = true; state.tailwind = true;
     state.awake.elephant = true; state.wade = true;
     state.gearsHeld = 4; state.gearsTotalFound = 11;
     [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11].forEach(i => state.gearsTaken.add(i));
-    g.tod = 0.72; g.zoom = 0.82; g.cam.x = 3060; g.cam.y = 1500;
+    g.tod = 0.72; g.zoom = 0.72; g.cam.x = 2620; g.cam.y = 1440; // Tembo and Simba both whole in frame
     for (let x = 500; x < 3300; x += 260) { markDiscovered(x, 1600); markDiscovered(x, 800); }
     toast('Simba is awake! His mane turns the wind — a tailwind hurries every step.');
     g.toast.t = 1.0;
